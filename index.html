@@ -460,7 +460,7 @@ const UI = {
     lib_sub:"روابط رسمية بس — توثيق المشاريع نفسها ومختبرات تدريب قانونية. مفيش أي أداة مخصصة لاختراق أنظمة ناس تانية.",
     vip_kicker:"قسم مقفول", vip_title:"قسم VIP",
     vip_sub:"محتوى متقدم: مختبرات عملية، ووركثرو، وقوالب تقارير جاهزة. القسم مقفول بكود — الكود بيتبعت بعد الاشتراك.",
-    vip_placeholder:"اكتب الكود", vip_unlock:"افتح", vip_hint:"معاك كود؟ اكتبه فوق. لو مش معاك، كلّم مهاب على تيليجرام.",
+    vip_placeholder:"اكتب الكود", vip_unlock:"افتح", vip_hint:"معاك كود؟ اكتبه فوق. لو مش معاك، كلّم {owner} على تيليجرام.",
     vip_open_title:"قسم VIP مفتوح", vip_open_sub:"دلوقتي عندك وصول للمحتوى المتقدم.",
     profile_title:"ملفي", profile_sub:"تقدّمك محفوظ على الجهاز ده بس، ومحدش بيشوفه غيرك.",
     profile_name:"اسمك", profile_name_ph:"اكتب اسمك زي ما تحب يظهر في الشهادة",
@@ -473,7 +473,7 @@ const UI = {
     correct:"صح", wrong:"غلط", why:"ليه:",
     cert_title:"شهادة إتمام", cert_get:"استلم شهادتك", cert_print:"اطبع", cert_dl:"حمّل صورة الشهادة",
     cert_for:"تُمنح هذه الشهادة إلى", cert_completed:"لإتمام مسار", cert_id:"رقم الشهادة", cert_date:"التاريخ",
-    cert_founder:"مهاب الجوكر — مؤسس أكاديمية الجوكر", cert_note:"شهادة إتمام من أكاديمية الجوكر — مش شهادة معتمدة من جهة خارجية.",
+    cert_founder:"{owner} — مؤسس أكاديمية الجوكر", cert_note:"شهادة إتمام من أكاديمية الجوكر — مش شهادة معتمدة من جهة خارجية.",
     cert_locked:"لسه فيه دروس ناقصة في المسار ده. خلّصهم كلهم والشهادة تتفتح.",
     lessons_done:"درس مكتمل", of:"من", locked_lesson:"الدرس ده مقفول — خلّص اللي قبله الأول.",
     reset_ok:"اتمسح كل التقدم.", saved_ok:"اتحفظ.", name_need:"اكتب اسمك الأول (من فوق) عشان الشهادة.",
@@ -491,12 +491,12 @@ const UI = {
     t2:"التطبيق العملي على أنظمة تملكها أو على مختبرات تدريب قانونية زي TryHackMe و OWASP Juice Shop، وإنت المسؤول قانونًا عن أي استخدام.",
     t3:"ممنوع نسخ محتوى الأكاديمية وإعادة نشره أو بيعه على إنه شغلك.",
     t4:"اللي بيتخزن على السيرفر: كود التفعيل، والاسم اللي سجلت بيه، وبداية خطتك ونهايتها، والدروس اللي خلصتها ودرجات الاختبارات. السبب إن تقدمك يرجعلك لو غيرت الموبايل أو مسحت المتصفح — بنفس الكود ونفس الاسم.",
-    t5:"اللي بيفضل على جهازك بس: اللغة، وشهادة الإتمام، وفتح قسم VIP. البيانات على سيرفر Cloudflare، ومهاب صاحب الأكاديمية هو اللي بيشوفها — مفيش بيع بيانات ولا إعلانات. ولما تطلب كود من البوت، البوت بيوصله اسمك ويوزرنيمك والـ ID والخطة اللي اخترتها.",
-    t6:"مفيش حذف أوتوماتيك للبيانات. لو عايز اسمك وتقدمك يتشالوا، كلّم مهاب على تيليجرام. وبنحتفظ بحق إيقاف أي كود أو حساب يخالف الشروط دي.",
+    t5:"اللي بيفضل على جهازك بس: اللغة، وشهادة الإتمام، وفتح قسم VIP. البيانات على سيرفر Cloudflare، و{owner} صاحب الأكاديمية هو اللي بيشوفها — مفيش بيع بيانات ولا إعلانات. ولما تطلب كود من البوت، البوت بيوصله اسمك ويوزرنيمك والـ ID والخطة اللي اخترتها.",
+    t6:"مفيش حذف أوتوماتيك للبيانات. لو عايز اسمك وتقدمك يتشالوا، كلّم {owner} على تيليجرام. وبنحتفظ بحق إيقاف أي كود أو حساب يخالف الشروط دي.",
     t7:"شهادة الإتمام: لما تخلص مسار، اسمك والمسار وتاريخ الإتمام ورقم تحقق عشوائي بيتسجلوا على سيرفر الأكاديمية، عشان أي حد يتأكد من الشهادة برقم التحقق. رقم التحقق بيوري الاسم والمسار والتاريخ بس.",
     reg_kicker:"تسجيل الدخول", reg_title:"سجّل وابدأ", reg_lede:"اكتب اسمك والكود اللي وصلك.",
     reg_name:"الاسم", reg_name_ph:"اسمك زي ما يظهر في الشهادة", reg_code:"كود التفعيل", reg_code_ph:"اكتب الكود اللي وصلك",
-    reg_btn:"تفعيل وابدأ", reg_hint:"الكود بيوصلك من مهاب على تيليجرام بعد الاشتراك. مفيش كود؟ كلّمه.",
+    reg_btn:"تفعيل وابدأ", reg_hint:"الكود بيوصلك من {owner} على تيليجرام بعد الاشتراك. مفيش كود؟ كلّمه.",
     plans_title:"خطط الاشتراك", plan_week:"أسبوع", plan_month:"شهر", plan_year:"سنة",
     plan_week_d:"٧ أيام وصول كامل", plan_month_d:"٣٠ يوم وصول كامل", plan_year_d:"سنة كاملة وصول كامل",
     plan_auto:"اختار الخطة اللي عايزها — والكود هو اللي بيحدد المدة النهائية.",
@@ -551,7 +551,7 @@ const UI = {
     code_btn_hint:"مفيش كود؟ اطلب واحد من البوت",
     vip_is_sub:"ده كود اشتراك مش كود VIP 😄 استخدمه في شاشة التسجيل. كود VIP بيوصلك لوحده بعد الاشتراك.",
     vip_offline:"التحقق من كود VIP محتاج نت. جرب تاني لما الاتصال يرجع.",
-    vip_expired:"كود VIP ده انتهت صلاحيته. كلّم مهاب على تيليجرام."
+    vip_expired:"كود VIP ده انتهت صلاحيته. كلّم {owner} على تيليجرام."
   },
   en:{
     nav_home:"Home", nav_tracks:"Tracks", nav_library:"Library", nav_vip:"VIP", nav_profile:"Profile",
@@ -574,7 +574,7 @@ const UI = {
     lib_sub:"Official links only — the projects' own documentation and legal training labs. Nothing designed to attack other people's systems.",
     vip_kicker:"Locked section", vip_title:"VIP section",
     vip_sub:"Advanced content: hands-on labs, writeups and ready report templates. Locked behind a code sent after subscribing.",
-    vip_placeholder:"Enter code", vip_unlock:"Unlock", vip_hint:"Have a code? Enter it above. No code yet? Message Mohab on Telegram.",
+    vip_placeholder:"Enter code", vip_unlock:"Unlock", vip_hint:"Have a code? Enter it above. No code yet? Message {owner} on Telegram.",
     vip_open_title:"VIP unlocked", vip_open_sub:"You now have access to the advanced content.",
     profile_title:"My profile", profile_sub:"Your progress is saved on this device only. Nobody else sees it.",
     profile_name:"Your name", profile_name_ph:"Name as you want it on the certificate",
@@ -587,7 +587,7 @@ const UI = {
     correct:"Correct", wrong:"Wrong", why:"Why:",
     cert_title:"Certificate of completion", cert_get:"Get your certificate", cert_print:"Print", cert_dl:"Download as image",
     cert_for:"Awarded to", cert_completed:"for completing the track", cert_id:"Certificate ID", cert_date:"Date",
-    cert_founder:"Mohab Elgoker — founder, Joker Academy", cert_note:"A Joker Academy completion certificate — not accredited by an external body.",
+    cert_founder:"{owner} — founder, Joker Academy", cert_note:"A Joker Academy completion certificate — not accredited by an external body.",
     cert_locked:"Some lessons are still incomplete. Finish them all to unlock the certificate.",
     lessons_done:"lessons complete", of:"of", locked_lesson:"This lesson is locked — finish the one before it first.",
     reset_ok:"All progress cleared.", saved_ok:"Saved.", name_need:"Add your name first (top right) for the certificate.",
@@ -605,12 +605,12 @@ const UI = {
     t2:"Practice belongs on systems you own or on legal training labs such as TryHackMe and OWASP Juice Shop, and you are legally responsible for any use.",
     t3:"Copying the academy content and republishing or selling it as your own is not allowed.",
     t4:"Stored on the server: your activation code, the name you registered with, your plan start and end dates, and which lessons and quizzes you finished with their scores. The reason is so your progress comes back if you change phone or clear the browser, with the same code and the same name.",
-    t5:"Stored on your device only: language, your completion certificate and the VIP unlock. The data sits on a Cloudflare worker, and Mohab, the academy owner, is the one who sees it. No data selling and no ads. When you request a code from the bot, the bot receives your name, username, id and the plan you picked.",
-    t6:"There is no automatic deletion. If you want your name and progress removed, message Mohab on Telegram. We may deactivate any code or account that breaks these terms.",
+    t5:"Stored on your device only: language, your completion certificate and the VIP unlock. The data sits on a Cloudflare worker, and {owner}, the academy owner, is the one who sees it. No data selling and no ads. When you request a code from the bot, the bot receives your name, username, id and the plan you picked.",
+    t6:"There is no automatic deletion. If you want your name and progress removed, message {owner} on Telegram. We may deactivate any code or account that breaks these terms.",
     t7:"Completion certificates: when you finish a track, your name, the track, the completion date and a random verification ID are stored on the academy server so anyone can check the certificate with that ID. The ID shows only the name, track and date.",
     reg_kicker:"Sign in", reg_title:"Register and start", reg_lede:"Enter your name and the code you received.",
     reg_name:"Name", reg_name_ph:"The name that appears on your certificate", reg_code:"Activation code", reg_code_ph:"Your activation code",
-    reg_btn:"Activate and start", reg_hint:"You receive a code from Mohab on Telegram after subscribing. No code? Message him.",
+    reg_btn:"Activate and start", reg_hint:"You receive a code from {owner} on Telegram after subscribing. No code? Message him.",
     plans_title:"Subscription plans", plan_week:"Week", plan_month:"Month", plan_year:"Year",
     plan_week_d:"7 days full access", plan_month_d:"30 days full access", plan_year_d:"Full year of access",
     plan_auto:"Pick the plan you want — the code decides the final length.",
@@ -665,7 +665,7 @@ const UI = {
     code_btn_hint:"No code? Request one from the bot",
     vip_is_sub:"That is a subscription code, not a VIP code 😄 use it on the sign-in screen. Your VIP code arrives separately after subscribing.",
     vip_offline:"Checking a VIP code needs a connection. Try again when you are back online.",
-    vip_expired:"That VIP code has expired. Message Mohab on Telegram."
+    vip_expired:"That VIP code has expired. Message {owner} on Telegram."
   }
 };
 
@@ -3011,7 +3011,40 @@ const VIP_ITEMS = [
 ];
 
 /* ====================== الحالة ====================== */
-const LS_KEY = "joker_academy_v1";
+/* ============================================================
+   إعدادات صاحب التطبيق — عدّل هنا وبس
+   كل حاجة شخصية في التطبيق بتتقرا من الكائن ده.
+   أي لينك فاضي بيتشال من الواجهة تلقائيًا، وأي قيمة لسه [بالشكل ده]
+   بتظهر زي ما هي لحد ما تحط قيمتك.
+   ============================================================ */
+const OWNER = {
+  name:     "[OWNER_NAME]",        // الاسم اللي يظهر في الشهادة والشروط
+  username: "[OWNER_USERNAME]",    // يوزرنيم تيليجرام من غير @
+  appName:  "أكاديمية الجوكر",
+
+  /* روابط التواصل — سيب اللي مش عايزه فاضي */
+  channel:   "",   // قناة تيليجرام    https://t.me/xxxx
+  tgGroup:   "",   // جروب تيليجرام
+  waChannel: "",   // قناة واتساب
+  waGroup:   "",   // جروب واتساب
+  quizBot:   "",   // بوت المسابقة     https://t.me/xxxxBot
+  codesBot:  "",   // بوت الأكواد      https://t.me/xxxxBot
+  helpGroup: "",   // جروب المساعدة (اختياري)
+
+  /* السطر اللي بيتكتب تحت الشهادة */
+  siteLine: "",    // مثلًا: joker academy · your-name.github.io/joker-academy
+
+  /* خدمة الأكواد: لينك الوركر بتاعك (خطواته في worker/README.md).
+     فاضي = التطبيق شغال بأكواد محلية من CODES اللي تحت (وضع تجريبي). */
+  codesBase: ""    // مثلًا: https://joker-codes.your-name.workers.dev
+};
+
+/* {owner} في أي نص واجهة بيتحول لاسم صاحب التطبيق */
+function substOwner(v){
+  return typeof v === "string" ? v.replace(/\{owner\}/g, OWNER.name) : v;
+}
+
+const LS_KEY = "joker_academy_copy_v1";   // مفتاح مستقل عشان مايتلخبطش مع أي تطبيق تاني على نفس الدومين
 const TERMS_VERSION = "2026-12-23c";   // لو النص اتغير، ارفع الرقم ده عشان الكل يشوف الشروط تاني
 const DEFAULT_STATE = { lang:"ar", name:"", vip:false, done:{}, certDate:{}, certVid:{}, last:null,
   terms:false, termsAt:"", activated:false, plan:"", activatedAt:"", expiresAt:"", usedCode:"",
@@ -3049,7 +3082,7 @@ function loadState(){
   }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
-function t(k){ return (UI[S.lang] && UI[S.lang][k]) || UI.ar[k] || k; }
+function t(k){ return substOwner((UI[S.lang] && UI[S.lang][k]) || UI.ar[k] || k); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function T(id){ return TRACKS.find(x=>x.id===id); }
 function D(tr){ return tr[S.lang] || tr.ar; }          // بيانات المسار بلغة الواجهة
@@ -3091,16 +3124,16 @@ function normCode(v){
    وهو فاضي = وضع تجريبي محلي بأكواد CODES، عشان التطبيق يفضل شغال لحد ما الخدمة تجهز.
    العقد المتوقع: POST JSON  { code, name, app }  →  { ok:true, plan:"week|month|year", expiresAt:"ISO" }
    أو { ok:false, reason:"invalid|expired|used" } */
-const CODES_API = "https://academy-codes.mohabjoker14.workers.dev/api/verify";
+const CODES_API = OWNER.codesBase ? OWNER.codesBase + "/api/verify" : "";
 const DEMO_FALLBACK = false;  // الأكواد التجريبية (2244) مقفولة — التفعيل من السيرفر بس
-const VIP_API = "https://academy-codes.mohabjoker14.workers.dev/api/vip";   // التحقق من أكواد VIP على السيرفر
+const VIP_API = OWNER.codesBase ? OWNER.codesBase + "/api/vip" : "";   // التحقق من أكواد VIP على السيرفر
 /* الشهادات: السيرفر بيدي رقم تحقق عشوائي، وأي حد يقدر يتأكد منه من غير ما يعرف حاجة عن صاحب الشهادة */
-const CERT_SAVE_API  = "https://academy-codes.mohabjoker14.workers.dev/api/cert/save";
-const CERT_CHECK_API = "https://academy-codes.mohabjoker14.workers.dev/api/cert/check";
+const CERT_SAVE_API  = OWNER.codesBase ? OWNER.codesBase + "/api/cert/save" : "";
+const CERT_CHECK_API = OWNER.codesBase ? OWNER.codesBase + "/api/cert/check" : "";
 const CERT_BUSY = {};      // مسارات بنحاول نسجّل لها رقم تحقق دلوقتي
 let PENDING_VERIFY = "";   // شهادة محتاجة تتأكد من السيرفر بعد الرسم
 let PENDING_CERT = "";     // مسار محتاج يتسجل على السيرفر بعد الرسم
-const HELP_GROUP = "https://t.me/+5VGFtv2ZBFVkMDE0";   // جروب المساعدة في تيليجرام
+const HELP_GROUP = OWNER.helpGroup;   // جروب المساعدة في تيليجرام
 const PLAN_ALIAS = { week:"week", "أسبوع":"week", "اسبوع":"week", "7":"week",
                      month:"month", "شهر":"month", "30":"month",
                      year:"year", "سنة":"year", "سنه":"year", "365":"year" };
@@ -3395,9 +3428,9 @@ function filesReady(){ let n=0; TRACKS.forEach(function(tr){ tr.ar.lessons.forEa
 /* ====================== مزامنة التقدّم على السيرفر ======================
    المصدر الأساسي: السيرفر (نفس وركر الأكواد). الجهاز بيفضل نسخة احتياطية أوفلاين،
    وأي حاجة اتعملت من غير نت بتتخزن في طابور وبتتبعت أول ما النت يرجع. */
-const PROGRESS_API  = "https://academy-codes.mohabjoker14.workers.dev/api/progress";
-const PROGRESS_SAVE = "https://academy-codes.mohabjoker14.workers.dev/api/progress/save";
-const PENDING_KEY   = "joker_academy_pending_v1";
+const PROGRESS_API  = OWNER.codesBase ? OWNER.codesBase + "/api/progress" : "";
+const PROGRESS_SAVE = OWNER.codesBase ? OWNER.codesBase + "/api/progress/save" : "";
+const PENDING_KEY   = "joker_academy_copy_pending_v1";
 let SYNC = { status:"idle", at:"" };   // idle | synced | local | offline
 let SYNC_BUSY = false;
 
@@ -3595,6 +3628,7 @@ async function ensureCertVid(tr){
   if(certServerCode(tr)) return certServerCode(tr);
   if(CERT_BUSY[tr.id]) return "";
   if(!S.usedCode || navigator.onLine === false) return "";
+  if(!CERT_SAVE_API) return "";   // مفيش خدمة أكواد مربوطة
   CERT_BUSY[tr.id] = true;
   try{
     const res = await fetch(CERT_SAVE_API, {
@@ -3625,6 +3659,7 @@ async function ensureCertVid(tr){
 async function certVerifyServer(vid){
   const box = document.getElementById("verifyBox");
   if(!box) return;
+  if(!CERT_CHECK_API){ box.innerHTML = ''; return; }   // التحقق من الشهادات محتاج خدمة الأكواد
   box.innerHTML = '<div class="small">'+esc(t("verify_loading"))+'</div>';
   try{
     const res = await fetch(CERT_CHECK_API, {
@@ -3720,14 +3755,14 @@ function trackCard(tr){
 }
 
 const LINKS = {
-  tgChannel: "https://t.me/mohab_jokr",
-  tgGroup:   "https://t.me/+5VGFtv2ZBFVkMDE0",
-  waChannel: "https://whatsapp.com/channel/0029VbEN8xv4o7qJ10PGQd02",
-  waGroup:   "https://chat.whatsapp.com/HIFB3yyVH3r2IhnDPOG073",
-  bot:       "https://t.me/MohabJokerQuizBot"
+  tgChannel: OWNER.channel,
+  tgGroup:   OWNER.tgGroup,
+  waChannel: OWNER.waChannel,
+  waGroup:   OWNER.waGroup,
+  bot:       OWNER.quizBot
 };
 const TG_BOT = LINKS.bot;
-const TG_CODES_BOT = "https://t.me/JokerAcademyCodesBot";   // بوت الأكواد (توليد + تحقق)
+const TG_CODES_BOT = OWNER.codesBot;   // بوت الأكواد (توليد + تحقق)
 const TG_BOT_CODE = TG_CODES_BOT;
 
 function askAiUrl(topic){
@@ -4033,7 +4068,7 @@ function viewCert(id){
       + '<div class="track-name">'+tr.icon+' '+esc(D(tr).n)+'</div>'
       + '<div class="line"></div>'
       + '<div class="meta"><div>'+esc(t("cert_id"))+'<b>'+esc(code)+'</b></div><div>'+esc(t("cert_date"))+'<b>'+esc(date)+'</b></div><div>'+esc(t("stat_lessons"))+'<b>'+tr.ar.lessons.length+'</b></div></div>'
-      + '<div class="sig"><b>'+esc(t("cert_founder"))+'</b>jokeracademy · mhab19742-web.github.io/mohab-tools-bot</div>'
+      + '<div class="sig"><b>'+esc(t("cert_founder"))+'</b>'+esc(OWNER.siteLine)+'</div>'
     + '</div>'
     + '<p class="small center mt16">'+esc(t("cert_note"))+'</p>'
     + '</div></section>';
@@ -4336,6 +4371,7 @@ document.addEventListener("click",async function(e){
     const inp=document.getElementById("vipCode");
     const val=normCode(inp && inp.value || "");
     if(!val){ toast(t("vip_bad")); return; }
+    if(!VIP_API){ toast(t("vip_bad")); return; }   // أكواد VIP محتاجة خدمة الأكواد
     if(navigator.onLine===false){ toast(t("vip_offline")); return; }
     const label=el.textContent; el.disabled=true; el.textContent=t("checking");
     let status=0, data=null;
@@ -4424,9 +4460,9 @@ function downloadCert(id){
       x.fillStyle="#ffffff"; x.font="800 28px Cairo, Tahoma, Arial"; x.fillText(col[2], col[0], 775);
     });
     x.fillStyle="#ffffff"; x.font="800 28px Cairo, Tahoma, Arial";
-    x.fillText("مهاب الجوكر — مؤسس أكاديمية الجوكر", W/2, 930);
+    x.fillText(OWNER.name + " — مؤسس أكاديمية الجوكر", W/2, 930);
     x.fillStyle="#6f6f85"; x.font="600 20px Cairo, Tahoma, Arial";
-    x.fillText("joker academy · mhab19742-web.github.io/mohab-tools-bot", W/2, 975);
+    x.fillText(OWNER.siteLine, W/2, 975);
     x.fillStyle="#4c4c5e"; x.font="600 17px Cairo, Tahoma, Arial";
     x.fillText("شهادة إتمام من أكاديمية الجوكر — مش شهادة معتمدة من جهة خارجية", W/2, 1035);
     const a=document.createElement("a");
@@ -4460,7 +4496,7 @@ if("serviceWorker" in navigator){
     // نضّف أي service worker قديم متسجل من مسار الأكاديمية القديم (جهاز منزّل النسخة القديمة)
     try{
       navigator.serviceWorker.getRegistrations().then(function(rs){
-        rs.forEach(function(r){ if(String(r.scope).indexOf("/mohab-tools-bot/") >= 0) r.unregister(); });
+        rs.forEach(function(r){ /* نسخة مستقلة: مش بنلمس service worker بتاع مسار تاني */ });
       }).catch(function(){});
     }catch(_){}
     navigator.serviceWorker.register("./sw.js").then(function(reg){
