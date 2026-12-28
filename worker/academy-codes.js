@@ -276,8 +276,8 @@ function matchRequester(data, item, body) {
 
 // إشعار «حد فعّل كود» — بيوصل للمطور لحظة التفعيل الناجح
 async function notifyVerified(env, data, item, code, plan, until, renewal, body, now) {
-  const owner = String(env.OWNER_ID || "");
-  if (!owner) return false;
+  const owners = await ownerChats(env);
+  if (!owners.length) return false;
   const req = matchRequester(data, item, body);
   const uid = req ? String(req.uid) : String((body && (body.tg_id || body.telegram_id)) || "");
   const uname = req && req.username ? "@" + req.username : (body && body.username ? "@" + String(body.username).replace(/^@/, "") : "");
@@ -295,13 +295,8 @@ async function notifyVerified(env, data, item, code, plan, until, renewal, body,
   ].join("\n");
   let photo = null;
   if (uid) photo = await profilePhoto(env, uid);
-  let res;
-  if (photo) {
-    res = await sendPhoto(env, owner, photo, caption);
-    if (!res.ok) res = await sendMessage(env, owner, caption);
-  } else {
-    res = await sendMessage(env, owner, caption);
-  }
+  const out = await sendToOwners(env, photo, caption);
+  const res = out.last || { ok: false };
   data.last_verify_notify = {
     code, uid: uid || null, at: now.toISOString(),
     ok: Boolean(res.ok), err: res.ok ? null : String(res.description || "").slice(0, 120),
@@ -312,8 +307,8 @@ async function notifyVerified(env, data, item, code, plan, until, renewal, body,
 
 // إشعار «حد طلب تجديد» — من غير ما نمد الاشتراك
 async function notifyOwnerRenewal(env, data, item, code, name, plan, now) {
-  const owner = String(env.OWNER_ID || "");
-  if (!owner) return false;
+  const owners = await ownerChats(env);
+  if (!owners.length) return false;
   const entry = data.renewals && data.renewals[code];
   if (entry && entry.notified_at) {
     const gap = now.getTime() - new Date(entry.notified_at).getTime();
@@ -338,13 +333,8 @@ async function notifyOwnerRenewal(env, data, item, code, name, plan, now) {
   ].join("\n");
   let photo = null;
   if (uid) photo = await profilePhoto(env, uid);
-  let res;
-  if (photo) {
-    res = await sendPhoto(env, owner, photo, caption);
-    if (!res.ok) res = await sendMessage(env, owner, caption);
-  } else {
-    res = await sendMessage(env, owner, caption);
-  }
+  const out = await sendToOwners(env, photo, caption);
+  const res = out.last || { ok: false };
   if (entry) entry.notified_at = now.toISOString();
   data.last_renewal_notify = {
     code, uid: uid || null, at: now.toISOString(),
@@ -420,7 +410,7 @@ function paymentLines(cfg, plan) {
     price,
     lines: [
       price ? "💰 السعر: <b>" + arNum(price) + " جنيه</b>" : "💰 السعر: هيتبعتلك المبلغ قبل التحويل",
-      "📱 فودافون كاش: <code>" + esc(wallet) + "</code>",
+      "📱 المحفظة: <code>" + esc(wallet) + "</code>",
     ],
   };
 }
@@ -820,30 +810,73 @@ function ownerName(env) {
   return String((env && env.OWNER_NAME) || "").trim() || "صاحب التطبيق";
 }
 
-/* يوزرنيم صاحب التطبيق: من env، وإلا الثابت فوق */
-function ownerUsername(env) {
-  return String((env && env.OWNER_USERNAME) || OWNER_USERNAME || "").replace(/^@/, "").trim().toLowerCase();
+/* يوزرنيمات أصحاب التطبيق: OWNER_USERNAMES (بفاصلة) أو OWNER_USERNAME أو الثابت فوق */
+function ownerUsernames(env) {
+  const raw = String((env && (env.OWNER_USERNAMES || env.OWNER_USERNAME)) || OWNER_USERNAME || "");
+  return raw.split(",").map(function(s){ return s.replace(/^@/, "").trim().toLowerCase(); }).filter(Boolean);
 }
 
-/* شات صاحب البوت: OWNER_ID لو متسجل، وإلا آخر chat id اتسجل لصاحب البوت */
-async function ownerChatId(env) {
-  if (env.OWNER_ID) return String(env.OWNER_ID);
+/* كل شاتات أصحاب التطبيق المعروفة: اللي في env + اللي اتسجلوا من البوت */
+async function ownerChats(env) {
+  const out = [];
+  const push = function(v){ const s = String(v || "").trim(); if (s && out.indexOf(s) < 0) out.push(s); };
+  push(env.OWNER_ID);
   try {
-    const v = await env.CODES_KV.get("owner_chat");
-    if (v) return String(v);
+    const raw = await env.CODES_KV.get("owner_chats");
+    if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) arr.forEach(push); }
   } catch (e) {}
-  return "";
+  try { push(await env.CODES_KV.get("owner_chat")); } catch (e) {}   // نسخة قديمة
+  return out;
+}
+
+async function ownerChatId(env) {
+  const list = await ownerChats(env);
+  return list[0] || "";
 }
 
 function isOwnerByUsername(env, user) {
-  const u = ownerUsername(env);
-  return Boolean(u) && String((user && user.username) || "").toLowerCase() === u;
+  const u = String((user && user.username) || "").toLowerCase();
+  return Boolean(u) && ownerUsernames(env).indexOf(u) >= 0;
 }
 
 function isOwner(env, user) {
   if (!user) return false;
   if (env.OWNER_ID && String(user.id) === String(env.OWNER_ID)) return true;
   return isOwnerByUsername(env, user);
+}
+
+/* أول ما صاحب تطبيق يكلّم البوت، بنسجل chat id بتاعه عشان الإشعارات توصله */
+async function rememberOwner(env, user) {
+  if (!user || !user.id || !isOwnerByUsername(env, user)) return;
+  const id = String(user.id);
+  try {
+    const list = await ownerChats(env);
+    if (list.indexOf(id) < 0) {
+      list.push(id);
+      await env.CODES_KV.put("owner_chats", JSON.stringify(list));
+    }
+  } catch (e) {}
+}
+
+/* بيبعت الرسالة لكل أصحاب التطبيق المعروفين */
+async function sendToOwners(env, photo, caption) {
+  const owners = await ownerChats(env);
+  if (!owners.length) return { ok: false, sent: 0, last: null };
+  let sent = 0, last = null;
+  for (const chat of owners) {
+    let res;
+    try {
+      if (photo) {
+        res = await sendPhoto(env, chat, photo, caption);
+        if (!res || !res.ok) res = await sendMessage(env, chat, caption);
+      } else {
+        res = await sendMessage(env, chat, caption);
+      }
+    } catch (e) { res = { ok: false, description: String(e) }; }
+    if (res && res.ok) sent += 1;
+    last = res || last;
+  }
+  return { ok: sent > 0, sent, last };
 }
 
 function mainKeyboard() {
@@ -888,13 +921,8 @@ async function notifyOwnerRequest(env, data, user, plan, now, academyName) {
       : "كلّمه وابعتله الكود من هنا: /code " + esc(name) + " " + (plan || "شهر"),
   ].filter((x) => x !== null).join("\n");
   const photo = await profilePhoto(env, uid);
-  let res;
-  if (photo) {
-    res = await sendPhoto(env, env.OWNER_ID, photo, caption);
-    if (!res.ok) res = await sendMessage(env, env.OWNER_ID, caption);
-  } else {
-    res = await sendMessage(env, env.OWNER_ID, caption);
-  }
+  const out = await sendToOwners(env, photo, caption);
+  const res = out.last || { ok: false };
   data.last_notify = { uid, at: now.toISOString(), ok: Boolean(res.ok), photo: Boolean(photo), msg_id: res.ok && res.result ? res.result.message_id : null };
   return res.ok;
 }
@@ -933,7 +961,11 @@ async function handlePaymentProof(env, message, now) {
     return;
   }
 
-  const owner = String(env.OWNER_ID || "");
+  const owners = await ownerChats(env);
+  if (!owners.length) {
+    await reply(env, uid, "مفيش صاحب تطبيق متسجل لسه — الصورة مش هتوصل لحد. جرّب بعد ما صاحب التطبيق يفتح البوت.");
+    return;
+  }
   const planAr = PLANS[staged.plan] ? PLANS[staged.plan].ar : "؟";
   const uname = staged.username ? "@" + staged.username : "مفيش يوزرنيم";
   const caption = [
@@ -950,10 +982,18 @@ async function handlePaymentProof(env, message, now) {
     "🕘 " + arDate(now.toISOString()),
   ].join("\n");
 
-  let res;
-  if (doc) res = await sendDocument(env, owner, fileId, caption);
-  else res = await sendPhoto(env, owner, fileId, caption);
-  if (!res.ok) res = await sendMessage(env, owner, caption + "\n\n(الصورة مش راضية تتحول — اطلبها منه تاني)");
+  let res = null, sentCount = 0;
+  for (const owner of owners) {
+    let r;
+    try {
+      if (doc) r = await sendDocument(env, owner, fileId, caption);
+      else r = await sendPhoto(env, owner, fileId, caption);
+      if (!r || !r.ok) r = await sendMessage(env, owner, caption + "\n\n(الصورة مش راضية تتحول — اطلبها منه تاني)");
+    } catch (e) { r = { ok: false, description: String(e) }; }
+    if (r && r.ok) sentCount += 1;
+    res = r || res;
+  }
+  if (!res) res = { ok: false };
 
   await serial(async () => {
     const store = await loadCodes(env);
@@ -1020,9 +1060,7 @@ async function handleUpdate(env, update, now) {
   const chat = message.chat || {};
   if (chat.type !== "private") return;
   const user = message.from || {};
-  if (!env.OWNER_ID && isOwnerByUsername(env, user)) {
-    try { await env.CODES_KV.put("owner_chat", String(user.id)); } catch (err) {}
-  }
+  await rememberOwner(env, user);
   const text = String(message.text || "").trim();
   const photos = Array.isArray(message.photo) ? message.photo : [];
   const imageDoc = message.document && String(message.document.mime_type || "").startsWith("image/") ? message.document : null;
@@ -1066,7 +1104,7 @@ async function handleUpdate(env, update, now) {
         pay.lines[0],
         pay.lines[1],
         "",
-        "حوّل المبلغ على رقم فودافون كاش ده، وخد <b>سكرين شوت</b> للتحويل.",
+        "حوّل المبلغ على رقم المحفظة ده، وخد <b>سكرين شوت</b> للتحويل.",
         "ابعت الصورة <b>هنا في الشات ده</b> 👇 (أو ابعت نسخة لـ " + ownerName(env) + " على التليجرام: " + chatUrl + ")",
         "",
         "أول ما " + ownerName(env) + " يتأكد من التحويل، كودك هيوصلك هنا على طول — وتقدّمك في الأكاديمية محفوظ باسمك.",
@@ -1077,7 +1115,7 @@ async function handleUpdate(env, update, now) {
 
   if (["/start", "/help"].includes(command)) {
     let hello = isOwner(env, user)
-      ? "أهلاً يا " + ownerName(env) + " 👑\n\n/code الاسم شهر — يولّد كود\n/extend الكود شهر — يمد اشتراك\n/vip — أكواد VIP\n/vipadd — كود VIP جديد\n/vipdel الكود — يلغي VIP\n/price — أسعار الاشتراك\n/wallet — رقم فودافون كاش\n/codes — آخر الأكواد\n/revoke الكود — يلغي كود\n/requests — طلبات الأكواد والتجديد"
+      ? "أهلاً يا " + ownerName(env) + " 👑\n\n/code الاسم شهر — يولّد كود\n/extend الكود شهر — يمد اشتراك\n/vip — أكواد VIP\n/vipadd — كود VIP جديد\n/vipdel الكود — يلغي VIP\n/price — أسعار الاشتراك\n/wallet — رقم المحفظة\n/codes — آخر الأكواد\n/revoke الكود — يلغي كود\n/requests — طلبات الأكواد والتجديد"
       : "أهلاً بيك في بوت أكواد " + ACADEMY_NAME + " 🎟️\n\nلو محتاج كود تفعيل أو تجديد، اضغط الزرار تحت وأنا أبعت طلبك لـ " + ownerName(env) + ".";
     if (isOwner(env, user)) {
       // لو فيه طلبات جت قبل ما يفتح البوت (الإشعار كان بيفشل) نعرضها هنا
@@ -1449,12 +1487,7 @@ export default {
         if ((request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "") !== secret) return new Response("forbidden", { status: 403 });
         let update = null;
         try { update = await request.json(); } catch (err) { return new Response("ok"); }
-        let env2 = env;
-        try {
-          const oc = await ownerChatId(env);
-          if (oc) env2 = Object.assign({}, env, { OWNER_ID: oc });
-        } catch (err) {}
-        await handleUpdate(env2, update, new Date());
+        await handleUpdate(env, update, new Date());
         return new Response("ok");
       }
       if (url.pathname === "/api/verify") return await handleVerify(env, request);
@@ -1478,14 +1511,14 @@ export default {
         const lines = [
           set.ok ? "✅ الويبهوك اتربط" : "❌ فشل ربط الويبهوك: " + (set.description || "؟"),
           "البوت: @" + ((me.result && me.result.username) || "؟"),
-          "المطور: " + (env.OWNER_ID || "مش محدد"),
+          "الأصحاب: " + (await ownerChats(env)).length + " (" + ownerUsernames(env).join(", ") + ")",
         ];
         return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
       }
       return new Response(
         "<!doctype html><html lang=\"ar\" dir=\"rtl\"><meta charset=\"utf-8\"><title>academy-codes</title>" +
         "<body style=\"font-family:system-ui;padding:20px;line-height:1.9;background:#0f1720;color:#e8eef4\">" +
-        "<h2>بوت أكواد " + ACADEMY_NAME + " شغال ✅</h2>تدفق الطلب: الخطة ← الاسم ← الدفع ← الكود (v6)<br>الدفع: فودافون كاش<br>التحقق: POST /api/verify<br>التقدّم: POST /api/progress/save · GET /api/progress?code=<br>VIP: POST /api/vip<br>الشهادات: POST /api/cert/save · /api/cert/check<br>مخزن بوت الانترفيو: POST /api/state/get · /api/state/set (بسر)</body></html>",
+        "<h2>بوت أكواد " + ACADEMY_NAME + " شغال ✅</h2>تدفق الطلب: الخطة ← الاسم ← الدفع ← الكود (v6)<br>الدفع: محفظة إلكترونية<br>التحقق: POST /api/verify<br>التقدّم: POST /api/progress/save · GET /api/progress?code=<br>VIP: POST /api/vip<br>الشهادات: POST /api/cert/save · /api/cert/check<br>مخزن بوت الانترفيو: POST /api/state/get · /api/state/set (بسر)</body></html>",
         { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
       );
     } catch (err) {
