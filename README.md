@@ -15,9 +15,9 @@
 | `OWNER.username` | DarkAnubis_07 | يوزرنيم تيليجرام |
 | `OWNER.channel` / `waChannel` / `waGroup` | روابط صاحب النسخة الأصلية | زي ما هي في التطبيق الأصلي |
 | `OWNER.tgGroup` / `quizBot` / `helpGroup` | فاضي | بتتشال من الواجهة لوحدها |
-| `OWNER.codesBot` | فاضي | بيتحط أول ما البوت يشتغل: `https://t.me/AhmedDebbot` |
+| `OWNER.codesBot` | `https://t.me/AhmedDebbot` | بوت الأكواد |
 | `OWNER.siteLine` | `joker academy · mhab19742-web.github.io/joker-academy` | السطر اللي تحت الشهادة، بيتغير لو الريبو انتقل |
-| `OWNER.codesBase` | فاضي | فاضي = وضع محلي بأكواد تجريبية. بيتحط لما الوركر يشتغل |
+| `OWNER.codesBase` | `https://ahmed-codes.mohabjoker14.workers.dev` | وركر Cloudflare بتاع البوت ده (اسمه `ahmed-codes`، KV باسم `ahmed-codes`). فاضي = وضع محلي بأكواد تجريبية |
 
 البوت بتاع الأكواد: [@AhmedDebbot](https://t.me/AhmedDebbot) (اسمه احمد الديب). توكنه بيتحط
 سر في الوركر، مش في الريبو.
