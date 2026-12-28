@@ -839,10 +839,13 @@ function isOwnerByUsername(env, user) {
   return Boolean(u) && ownerUsernames(env).indexOf(u) >= 0;
 }
 
-function isOwner(env, user) {
+async function isOwner(env, user) {
   if (!user) return false;
   if (env.OWNER_ID && String(user.id) === String(env.OWNER_ID)) return true;
-  return isOwnerByUsername(env, user);
+  if (isOwnerByUsername(env, user)) return true;
+  const id = String(user.id || "");
+  if (!id) return false;
+  try { return (await ownerChats(env)).indexOf(id) >= 0; } catch (e) { return false; }
 }
 
 /* أول ما صاحب تطبيق يكلّم البوت، بنسجل chat id بتاعه عشان الإشعارات توصله */
@@ -1114,10 +1117,10 @@ async function handleUpdate(env, update, now) {
   }
 
   if (["/start", "/help"].includes(command)) {
-    let hello = isOwner(env, user)
+    let hello = await isOwner(env, user)
       ? "أهلاً يا " + ownerName(env) + " 👑\n\n/code الاسم شهر — يولّد كود\n/extend الكود شهر — يمد اشتراك\n/vip — أكواد VIP\n/vipadd — كود VIP جديد\n/vipdel الكود — يلغي VIP\n/price — أسعار الاشتراك\n/wallet — رقم المحفظة\n/codes — آخر الأكواد\n/revoke الكود — يلغي كود\n/requests — طلبات الأكواد والتجديد"
       : "أهلاً بيك في بوت أكواد " + ACADEMY_NAME + " 🎟️\n\nلو محتاج كود تفعيل أو تجديد، اضغط الزرار تحت وأنا أبعت طلبك لـ " + ownerName(env) + ".";
-    if (isOwner(env, user)) {
+    if (await isOwner(env, user)) {
       // لو فيه طلبات جت قبل ما يفتح البوت (الإشعار كان بيفشل) نعرضها هنا
       const store = await loadCodes(env);
       const pending = Object.values(store.requests).sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 5);
@@ -1134,7 +1137,7 @@ async function handleUpdate(env, update, now) {
     return;
   }
 
-  if (!isOwner(env, user)) {
+  if (!(await isOwner(env, user))) {
     await reply(env, user.id, "لو محتاج كود، اضغط «🎟️ اطلب كود» تحت.", mainKeyboard());
     return;
   }
