@@ -11,7 +11,7 @@
 | الإعداد | إيه ده | فين يتحط |
 | --- | --- | --- |
 | `BOT_TOKEN` | توكن بوت تيليجرام من @BotFather | **سر** في الوركر: `wrangler secret put BOT_TOKEN` |
-| `OWNER_ID` | رقم تيليجرام بتاع صاحب التطبيق | متغير: `[vars]` في `wrangler.toml` |
+| `OWNER_ID` | رقم تيليجرام بتاع صاحب التطبيق | متغير: `[vars]` في `wrangler.toml` (اختياري لو `OWNER_USERNAME` متسجل — البوت بيحفظ الشات أول ما صاحبه يكلّمه) |
 | `OWNER_USERNAME` | يوزرنيم صاحب التطبيق من غير @ (بديل لو الـ ID لسه مش معروف) | متغير في `wrangler.toml` |
 | `OWNER_NAME` | الاسم اللي يظهر في رسايل البوت | متغير في `wrangler.toml` |
 | `CODES_KV` | قاعدة الأكواد | ربط KV في `wrangler.toml` |

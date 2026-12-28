@@ -243,7 +243,7 @@ function matchRequester(data, item, body) {
 
 // إشعار «حد فعّل كود» — بيوصل للمطور لحظة التفعيل الناجح
 async function notifyVerified(env, data, item, code, plan, until, renewal, body, now) {
-  const owner = String(env.OWNER_ID || "");
+  const owner = await ownerChatId(env);
   if (!owner) return false;
   const req = matchRequester(data, item, body);
   const uid = req ? String(req.uid) : String((body && (body.tg_id || body.telegram_id)) || "");
@@ -301,6 +301,22 @@ async function handleVerify(env, request) {
 
 // ---------------------------------------------------------------- تيليجرام
 
+/* شات صاحب البوت: OWNER_ID لو متسجل، وإلا آخر chat id اتسجل لصاحب البوت */
+async function ownerChatId(env) {
+  if (env.OWNER_ID) return String(env.OWNER_ID);
+  try {
+    const v = await env.CODES_KV.get("owner_chat");
+    if (v) return String(v);
+  } catch (e) {}
+  return "";
+}
+
+/* أول ما صاحب البوت يكلّم البوت، بنحفظ الـ chat id بتاعه عشان الإشعارات توصله */
+async function rememberOwner(env, user) {
+  if (env.OWNER_ID || !user || !user.id) return;
+  try { await env.CODES_KV.put("owner_chat", String(user.id)); } catch (e) {}
+}
+
 /* اسم صاحب التطبيق زي ما يظهر في رسايل البوت */
 function ownerName(env) {
   return String((env && env.OWNER_NAME) || "").trim() || "صاحب التطبيق";
@@ -352,13 +368,15 @@ async function notifyOwnerRequest(env, data, user, plan, now) {
     "",
     "كلّمه وابعتله الكود من هنا: /code " + esc(name) + " " + (plan || "شهر"),
   ].join("\n");
+  const ownerChat = await ownerChatId(env);
+  if (!ownerChat) return false;
   const photo = await profilePhoto(env, uid);
   let res;
   if (photo) {
-    res = await sendPhoto(env, env.OWNER_ID, photo, caption);
-    if (!res.ok) res = await sendMessage(env, env.OWNER_ID, caption);
+    res = await sendPhoto(env, ownerChat, photo, caption);
+    if (!res.ok) res = await sendMessage(env, ownerChat, caption);
   } else {
-    res = await sendMessage(env, env.OWNER_ID, caption);
+    res = await sendMessage(env, ownerChat, caption);
   }
   data.last_notify = { uid, at: now.toISOString(), ok: Boolean(res.ok), photo: Boolean(photo), msg_id: res.ok && res.result ? res.result.message_id : null };
   return res.ok;
@@ -401,6 +419,7 @@ async function handleUpdate(env, update, now) {
   const user = message.from || {};
   const text = String(message.text || "").trim();
   if (!text) return;
+  if (isOwner(env, user)) await rememberOwner(env, user);
   const command = text.split(/\s+/)[0].split("@")[0].toLowerCase();
 
   if (["/start", "/help"].includes(command)) {
@@ -548,7 +567,7 @@ export default {
         const lines = [
           set.ok ? "✅ الويبهوك اتربط" : "❌ فشل ربط الويبهوك: " + (set.description || "؟"),
           "البوت: @" + ((me.result && me.result.username) || "؟"),
-          "المطور: " + (env.OWNER_ID || "مش محدد"),
+          "المطور: " + (env.OWNER_ID || (env.OWNER_USERNAME ? "@" + env.OWNER_USERNAME : "مش محدد")),
         ];
         return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
       }
