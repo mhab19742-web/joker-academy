@@ -3020,6 +3020,9 @@ const VIP_ITEMS = [
 const OWNER = {
   name:     "احمد الديب",          // الاسم اللي يظهر في الشهادة والشروط
   username: "DarkAnubis_07",       // يوزرنيم تيليجرام من غير @
+
+  /* أسعار الخطط بالجنيه — لازم تطابق أسعار البوت (/price) */
+  prices: { week: 50, month: 150, year: 600 },
   appName:  "أكاديمية الجوكر",
 
   /* روابط التواصل — سيب اللي مش عايزه فاضي */
@@ -3038,6 +3041,18 @@ const OWNER = {
      فاضي = التطبيق شغال بأكواد محلية من CODES اللي تحت (وضع تجريبي). */
   codesBase: "https://ahmed-codes.mohabjoker14.workers.dev"   // وركر الأكواد بتاع البوت ده
 };
+
+/* أرقام عربية للعرض */
+function arDigits(v){
+  return String(v == null ? "" : v).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
+}
+
+/* سعر الخطة زي ما هو في البوت */
+function priceLabel(p){
+  const v = OWNER.prices && OWNER.prices[p];
+  if(!v) return "";
+  return S.lang === "ar" ? arDigits(v) + " جنيه" : v + " EGP";
+}
 
 /* {owner} في أي نص واجهة بيتحول لاسم صاحب التطبيق */
 function substOwner(v){
@@ -3262,7 +3277,7 @@ function viewRegister(){
     + '<div class="field"><label>'+esc(t("reg_code"))+'</label><input id="regCode" autocomplete="off" spellcheck="false" maxlength="24" placeholder="'+esc(t("reg_code_ph"))+'" style="text-align:center;letter-spacing:3px"></div>'
     + '<div class="plans">'+plans.map(function(pl){
         const on = REG.plan===pl[0];
-        return '<button type="button" class="plan'+(on?' sel':'')+'" data-act="pick-plan" data-id="'+pl[0]+'" aria-pressed="'+(on?'true':'false')+'"><b>'+esc(t(pl[1]))+'</b><small>'+esc(t(pl[2]))+'</small><span class="tick">✓ '+esc(t("plan_pick"))+'</span></button>';
+        return '<button type="button" class="plan'+(on?' sel':'')+'" data-act="pick-plan" data-id="'+pl[0]+'" aria-pressed="'+(on?'true':'false')+'"><b>'+esc(t(pl[1]))+'</b><small>'+esc(t(pl[2]))+(priceLabel(pl[0])?' · '+esc(priceLabel(pl[0])):'')+'</small><span class="tick">✓ '+esc(t("plan_pick"))+'</span></button>';
       }).join("")+'</div>'
     + '<p class="small">'+esc(t("plan_auto"))+'</p>'
     + '<div class="row mt16"><button class="btn btn-primary" data-act="activate">'+esc(t("reg_btn"))+' →</button></div>'

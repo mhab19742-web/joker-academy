@@ -15,6 +15,7 @@
 | `OWNER.username` | DarkAnubis_07 | يوزرنيم تيليجرام |
 | `OWNER.channel` / `waChannel` / `waGroup` | روابط صاحب النسخة الأصلية | زي ما هي في التطبيق الأصلي |
 | `OWNER.tgGroup` / `quizBot` / `helpGroup` | فاضي | بتتشال من الواجهة لوحدها |
+| `OWNER.prices` | أسبوع ٥٠ · شهر ١٥٠ · سنة ٦٠٠ جنيه | أسعار الخطط اللي بتظهر في كروت التسجيل. **لازم تطابق** أسعار البوت (`/price`) — البوت هو مصدر الحقيقة، ولو غيرت سعر هناك غيّره هنا كمان |
 | `OWNER.codesBot` | `https://t.me/AhmedDebbot` | بوت الأكواد |
 | `OWNER.siteLine` | `joker academy · mhab19742-web.github.io/joker-academy` | السطر اللي تحت الشهادة، بيتغير لو الريبو انتقل |
 | `OWNER.codesBase` | `https://ahmed-codes.mohabjoker14.workers.dev` | وركر Cloudflare بتاع البوت ده (اسمه `ahmed-codes`، KV باسم `ahmed-codes`). فاضي = وضع محلي بأكواد تجريبية |
